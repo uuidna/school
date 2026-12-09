@@ -1,0 +1,30 @@
+{
+  "skills": {
+    "cms-migration": {
+      "commit": "832d5bc4258ae784f08cb7f03a3a674d6b2fa5f1",
+      "computedHash": "9a74dc372db9c4ba5f6605b42f34959bf0907893e45fb061dbb2a8ceafd44bbc",
+      "ref": "832d5bc4258ae784f08cb7f03a3a674d6b2fa5f1",
+      "skillPath": "skills/cms-migration/SKILL.md",
+      "source": "payloadcms/skills",
+      "sourceType": "github",
+      "via": "."
+    },
+    "github-issues": {
+      "commit": "a79765242d31b158ce279f11a88f7eb155a52aea",
+      "computedHash": "2f264ec8b6728b145806031d0e98c3d6e076684bce64ca596be8e82d5495814a",
+      "ref": "a79765242d31b158ce279f11a88f7eb155a52aea",
+      "skillPath": "skills/github-issues/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github",
+      "via": "."
+    },
+    "payload": {
+      "computedHash": "bc7b1d7e39f310198fda0bec9d127e9cffb96fd144212f85fc52c523fec81a7b",
+      "skillPath": "skills/payload/SKILL.md",
+      "source": "payload",
+      "sourceType": "node_modules",
+      "version": "4.0.0-beta.13"
+    }
+  },
+  "version": 2
+}

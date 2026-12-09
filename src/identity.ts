@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
  * WHAT THIS BUILD IS — stated by the package, not guessed by a consumer.
  *
  * @uuidna/school reaches live deployments as a `file:` dependency: no registry version, no integrity hash, and
- * `npm install --install-links` copies whatever was in the working tree at that moment. A consuming school that
+ * `pnpm install` takes whatever was in the working tree at that moment. A consuming school that
  * needs to know WHICH build it is running can only hash the dist itself — a consumer guessing at a producer's
  * build — and if two schools do it, there are two slightly different answers to one question about one package.
  * The package is the only party that knows what its own build produced, so the package answers.

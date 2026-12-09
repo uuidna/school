@@ -2,3 +2,10 @@ dist
 node_modules
 *.tsbuildinfo
 .DS_Store
+
+# skills:start
+.agents/skills/
+.claude/skills/cms-migration
+.claude/skills/github-issues
+.claude/skills/payload
+# skills:end

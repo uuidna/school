@@ -65,7 +65,7 @@ export const snapshot = async (options: SnapshotOptions): Promise<SnapshotResult
   }
 
   const wrangler = (args: string[], { quiet = false } = {}): string =>
-    execFileSync('npx', ['wrangler', ...args, ...env], {
+    execFileSync('pnpm', ['exec', 'wrangler', ...args, ...env], {
       encoding: 'utf8',
       maxBuffer: 1024 * 1024 * 256,
       stdio: quiet ? ['ignore', 'pipe', 'pipe'] : ['ignore', 'pipe', 'inherit'],

@@ -120,14 +120,14 @@ test('every command the docs tell someone to run actually exists', () => {
 
   const docs = [read('README.md'), ...modules('src').map(read)].join('\n')
 
-  for (const match of docs.matchAll(/npm run ([a-z][a-z0-9:_-]*)/g)) {
-    assert.ok(match[1]! in pkg.scripts, `"npm run ${match[1]}" is documented but is not a script`)
+  for (const match of docs.matchAll(/pnpm run ([a-z][a-z0-9:_-]*)/g)) {
+    assert.ok(match[1]! in pkg.scripts, `"pnpm run ${match[1]}" is documented but is not a script`)
   }
 
-  for (const match of docs.matchAll(/npx ([a-z][a-z0-9-]*)/g)) {
+  for (const match of docs.matchAll(/pnpm exec ([a-z][a-z0-9-]*)/g)) {
     const name = match[1]!
     if (name === 'tsc') continue
-    assert.ok(name in (pkg.bin ?? {}), `"npx ${name}" is documented but is not a bin`)
+    assert.ok(name in (pkg.bin ?? {}), `"pnpm exec ${name}" is documented but is not a bin`)
   }
 })
 

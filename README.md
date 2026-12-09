@@ -6,7 +6,7 @@ can quietly edit, and the financing a school or a researcher can apply for —
 served over MCP, on top of whatever system the school already runs.
 
 ```bash
-npm install @uuidna/school
+pnpm add @uuidna/school
 ```
 
 **Not on npm yet.** That line is what installing it will look like; today the
@@ -625,7 +625,7 @@ client could otherwise choose which school's records it was answered about.
 ## Tests
 
 ```bash
-npm test
+pnpm test
 ```
 
 807 tests, no test dependencies — `node --test` over the built output, like the

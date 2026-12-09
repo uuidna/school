@@ -131,7 +131,7 @@ export const deploy = async (options: DeployOptions): Promise<DeployOutcome> => 
         SCHOOL_D1_SNAPSHOT: '1',
       }
 
-      const build = await capture('npx', ['opennextjs-cloudflare', 'build', ...env], stamped)
+      const build = await capture('pnpm', ['exec', 'opennextjs-cloudflare', 'build', ...env], stamped)
       if (build.code !== 0) {
         if (CONCURRENT.test(build.output)) {
           console.error('\nanother build is already running — this one did nothing; wait and try again')
@@ -147,7 +147,7 @@ export const deploy = async (options: DeployOptions): Promise<DeployOutcome> => 
         if (upload > 1) {
           console.log(`\n── upload failed; sending the same build again, ${upload} of ${attempts} ──\n`)
         }
-        sent = await capture('npx', ['opennextjs-cloudflare', 'deploy', ...env], stamped)
+        sent = await capture('pnpm', ['exec', 'opennextjs-cloudflare', 'deploy', ...env], stamped)
         if (sent.code === 0) return { reason: 'deployed' }
         if (!TRANSIENT.some((pattern) => pattern.test(sent.output))) break
       }

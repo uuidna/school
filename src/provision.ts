@@ -2,7 +2,7 @@
 /**
  * Stands up a school from its packs, over MCP.
  *
- *   npx school-provision --name "СУ „Христо Ботев“" --slug hristo-botev \
+ *   pnpm exec school-provision --name "СУ „Христо Ботев“" --slug hristo-botev \
  *     --domain example.workers.dev --specialty general-secondary
  *
  * Everything it writes comes from the jurisdiction and specialty packs plus the

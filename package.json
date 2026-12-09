@@ -46,30 +46,31 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "clean": "rm -rf dist",
-    "prepublishOnly": "npm run clean && npm run verify && npm run stamp",
-    "test": "npm run docs:sync && npm run build && npm run prune && npm run stamp && node --test --test-reporter=./scripts/test-receipt.mjs --test-reporter-destination=stdout --test-reporter=spec --test-reporter-destination=stdout \"dist/**/*.test.js\"",
-    "school:provision": "npm run build && node dist/provision.js",
+    "prepublishOnly": "pnpm run clean && pnpm run verify && pnpm run stamp",
+    "test": "pnpm run docs:sync && pnpm run build && pnpm run prune && pnpm run stamp && node --test --test-reporter=./scripts/test-receipt.mjs --test-reporter-destination=stdout --test-reporter=spec --test-reporter-destination=stdout \"dist/**/*.test.js\"",
+    "school:provision": "pnpm run build && node dist/provision.js",
     "docs:sync": "node scripts/sync-readme.mjs",
     "verify": "node scripts/verify.mjs",
     "mutate": "node scripts/mutate.mjs",
     "prune": "node scripts/prune-dist.mjs",
     "stamp": "node scripts/stamp-identity.mjs",
     "proof": "node scripts/proof.mjs",
-    "ci": "npm run verify && npm test && npm run proof",
+    "ci": "pnpm run verify && pnpm test && pnpm run proof",
     "verify:release": "node scripts/verify-release.mjs",
-    "test:rollcall": "npm run docs:sync && npm run build && npm run prune && npm run stamp && node --test --test-reporter=spec --test-reporter-destination=stdout \"dist/**/*.test.js\""
+    "test:rollcall": "pnpm run docs:sync && pnpm run build && pnpm run prune && pnpm run stamp && node --test --test-reporter=spec --test-reporter-destination=stdout \"dist/**/*.test.js\"",
+    "prepare": "skills sync -a claude-code -y"
   },
   "peerDependencies": {
-    "@payloadcms/richtext-lexical": ">=3",
-    "payload": ">=3 <3.90.0 || >=4.0.0-canary.0"
+    "payload": "4.0.0-beta.13"
   },
   "devDependencies": {
-    "@payloadcms/richtext-lexical": "4.0.0-canary.35",
-    "payload": "4.0.0-canary.35",
+    "payload": "4.0.0-beta.13",
+    "skills": "1.10.1",
     "typescript": "^5.7.0"
   },
   "engines": {
-    "node": ">=18.17"
+    "node": ">=18.17",
+    "pnpm": "^9 || ^10 || ^11"
   },
   "publishConfig": {
     "access": "public"
@@ -88,5 +89,25 @@
     "name": "Tsvetan Rouschev",
     "email": "ceccec@psg.bg",
     "url": "https://orcid.org/0009-0000-7312-9778"
-  }
+  },
+  "dependencies": {
+    "@payloadcms/richtext-lexical": "4.0.0-beta.13"
+  },
+  "skills": [
+    "npm:payload",
+    {
+      "source": "payloadcms/skills",
+      "skills": [
+        "cms-migration"
+      ],
+      "ref": "832d5bc4258ae784f08cb7f03a3a674d6b2fa5f1"
+    },
+    {
+      "source": "github/awesome-copilot",
+      "skills": [
+        "github-issues"
+      ],
+      "ref": "a79765242d31b158ce279f11a88f7eb155a52aea"
+    }
+  ]
 }
