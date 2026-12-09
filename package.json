@@ -58,7 +58,7 @@
     "ci": "pnpm run verify && pnpm test && pnpm run proof",
     "verify:release": "node scripts/verify-release.mjs",
     "test:rollcall": "pnpm run docs:sync && pnpm run build && pnpm run prune && pnpm run stamp && node --test --test-reporter=spec --test-reporter-destination=stdout \"dist/**/*.test.js\"",
-    "prepare": "skills sync -a claude-code -y"
+    "prepare": "skills sync -a claude-code -y >&2"
   },
   "peerDependencies": {
     "payload": "4.0.0-beta.13"

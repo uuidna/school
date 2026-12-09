@@ -58,8 +58,7 @@ jobs:
       - name: Pack — the tarball builds and carries what files[] promises
         run: |
           set -euo pipefail
-          # --ignore-scripts: npm pack runs `prepare` (skills sync), which prints to stdout and would land in pack.json. dist/ was built above.
-          npm pack --dry-run --json --ignore-scripts > pack.json
+          npm pack --dry-run --json > pack.json
           node -e '
             const [p] = require("./pack.json")
             const names = p.files.map((f) => f.path)
