@@ -307,9 +307,9 @@ if (!rows.length) {
 const SUITE_TIMEOUT_MS = 180_000
 
 /**
- * THE ROLLCALL, NOT `npm test`, BECAUSE THE PROOF IS A COMMITTED FILE.
+ * THE ROLLCALL, NOT `pnpm test`, BECAUSE THE PROOF IS A COMMITTED FILE.
  *
- * `npm test` attaches the receipt reporter, which writes test-receipt.json on every invocation, and `npm run
+ * `pnpm test` attaches the receipt reporter, which writes test-receipt.json on every invocation, and `pnpm run
  * proof` requires that file to be unchanged from the committed one AND green. This runner invokes the suite once
  * per mutant and ends with a build, which never re-runs the suite — so the LAST MUTANT'S receipt was what stayed
  * on disk. Measured: clean receipt before one mutant, `M test-receipt.json` after it. A mutation run therefore
@@ -322,7 +322,7 @@ const SUITE_TIMEOUT_MS = 180_000
  */
 const suitePasses = () => {
   try {
-    execSync('npm run test:rollcall', { cwd: ROOT, encoding: 'utf8', stdio: 'pipe', timeout: SUITE_TIMEOUT_MS })
+    execSync('pnpm run test:rollcall', { cwd: ROOT, encoding: 'utf8', stdio: 'pipe', timeout: SUITE_TIMEOUT_MS })
     return true
   } catch (error) {
     // ETIMEDOUT is the mutant hanging the suite, which is a kill — the original
@@ -382,7 +382,7 @@ for (const m of rows) {
 }
 
 // Leave the tree as it was found, built.
-execSync('npm run build', { cwd: ROOT, stdio: 'pipe' })
+execSync('pnpm run build', { cwd: ROOT, stdio: 'pipe' })
 
 console.log(`\nmutation score: ${rows.length - survived.length - noop.length}/${rows.length} killed`)
 if (noop.length) console.log(`${noop.length} not applied — the anchor moved`)

@@ -32,21 +32,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # pnpm installs and runs everything, as Payload does; npm is only the registry client, for the pack below.
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-          cache: npm
+          cache: pnpm
+      # The lockfile law, and the skills' too: `prepare` runs `skills sync`, which under CI refuses any skill whose
+      # content or Payload version differs from skills-lock.json.
       - name: Install exact (lockfile law)
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       # verify → test → proof, composed as one script so CI and a person run the same thing. Two lists that mean
       # to be the same list are two lists that drift.
       - name: Gate — the artefact loads, the suite passes, the receipt is this run's and green
-        run: npm run ci
+        run: pnpm run ci
       # THE GUARDS, PROVED ABLE TO FAIL. A survivor is the finding: a property nothing actually checks.
-      # It runs the suite through test:rollcall, which attaches no receipt reporter — with `npm test` each mutant
+      # It runs the suite through test:rollcall, which attaches no receipt reporter — with `pnpm test` each mutant
       # rewrote test-receipt.json and left the last mutant's receipt on disk, which failed the proof step above.
       - name: Mutation — every guard proved able to fail
-        run: npm run mutate
+        run: pnpm run mutate
       # A PACKAGE THAT CANNOT BE PACKED CANNOT BE PUBLISHED, and that is worth knowing on the pull request rather
       # than on the tag. `files` is dist, README and LICENSE; a rename that drops one of them shows up here.
       - name: Pack — the tarball builds and carries what files[] promises

@@ -1,6 +1,6 @@
 {
   "kind": "test-receipt",
-  "standard": "the counts this suite actually ran, committed. A green run of zero tests is indistinguishable from a green run of six hundred unless the number is written down — and this suite has shipped green while matching nothing. `npm run proof` refuses a receipt that moved without somebody meaning it to.",
+  "standard": "the counts this suite actually ran, committed. A green run of zero tests is indistinguishable from a green run of six hundred unless the number is written down — and this suite has shipped green while matching nothing. `pnpm run proof` refuses a receipt that moved without somebody meaning it to.",
   "tests": 807,
   "pass": 807,
   "fail": 0,

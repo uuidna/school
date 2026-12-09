@@ -2,7 +2,7 @@
 // stamp-identity — WRITE WHAT THIS BUILD IS, into the build, so a consumer never has to guess.
 //
 // @uuidna/school reaches live deployments as a `file:` dependency: no registry version, no integrity hash, and
-// `npm install --install-links` copies whatever is in the working tree at that moment. A consuming school that
+// `pnpm install` takes whatever is in the working tree at that moment. A consuming school that
 // wants to know WHICH school it installed has, today, only one option — hash the dist itself — and that is a
 // consumer guessing at a producer's build. Worse, it is N consumers each guessing slightly differently about
 // one package, when the package is the only party that knows what its own build produced.

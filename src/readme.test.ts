@@ -62,7 +62,7 @@ test('the README states a tool count, and it is the real one', () => {
 
   const stated = statedCount(/([\w-]+) tools, each declaring/i)
   assert.ok(stated !== undefined, 'the README no longer states a tool count')
-  assert.equal(stated, actual, 'run: npm run docs:sync')
+  assert.equal(stated, actual, 'run: pnpm run docs:sync')
 })
 
 test('the README states a role count, and it is the real one', () => {
@@ -87,7 +87,7 @@ test('the README states a test count, and it is the real one', () => {
 
   const stated = statedCount(/(\d+) tests, no test dependencies/)
   assert.ok(stated !== undefined, 'the README no longer states a test count')
-  assert.equal(stated, count(join(ROOT, 'src')), 'run: npm run docs:sync')
+  assert.equal(stated, count(join(ROOT, 'src')), 'run: pnpm run docs:sync')
 })
 
 test("the README's own examples resolve to packs that ship", () => {
@@ -194,7 +194,7 @@ test('every count the README states about a part of itself is the real one', () 
 
   for (const [what, said, actual] of stated) {
     assert.ok(said !== undefined, `the README no longer states a count of ${what}`)
-    assert.equal(said, actual, `${what}: run npm run docs:sync`)
+    assert.equal(said, actual, `${what}: run pnpm run docs:sync`)
   }
 })
 
@@ -202,11 +202,11 @@ test('the README does not promise an install that does not work', () => {
   // The registry answers 404. The install line stays, because it is what
   // installing will look like — but the reader is told before their terminal
   // tells them.
-  if (/npm install @uuidna\/school/.test(README)) {
+  if (/pnpm add @uuidna\/school/.test(README)) {
     assert.match(
       README,
       /\*\*Not on npm yet\.\*\*/,
-      'the README shows an npm install without saying the package is not published',
+      'the README shows an install line without saying the package is not published',
     )
   }
 })

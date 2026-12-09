@@ -31,11 +31,15 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
+      # pnpm installs and runs everything, as Payload does; npm is only the registry client, for the OIDC floor and the publish.
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
       - uses: actions/setup-node@v7
         with:
           node-version: '26'
           registry-url: 'https://registry.npmjs.org'
-          cache: npm
+          cache: pnpm
           package-manager-cache: false
       # OIDC trusted publishing needs npm >= 11.5.1. Node 22 ships npm 10.9 and 404s the PUT.
       - name: npm meets the OIDC floor (>= 11.5.1)
@@ -44,12 +48,12 @@ jobs:
           NPM=$(npm --version)
           node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);const ok=a>11||(a===11&&(b>5||(b===5&&c>=1)));if(!ok){console.error(`::error::npm ${process.argv[1]} is below the OIDC trusted-publishing floor 11.5.1`);process.exit(1)}' "$NPM"
           echo "npm $NPM meets the OIDC floor 11.5.1"
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
       # prepublishOnly is clean → verify → stamp, and the stamp is the sealed version: a sha256 over every shipped
       # file's digest with its path, sorted. It is what a consuming school reads to know WHICH build it installed,
       # so it must be written by the build that is actually being published, not by whatever ran last.
       - name: Build and stamp the identity that ships
-        run: npm run clean && npm run verify && npm run stamp
+        run: pnpm run clean && pnpm run verify && pnpm run stamp
       - name: Tag matches package.json
         run: |
           set -euo pipefail

@@ -41,11 +41,11 @@ const check = async (name, fn) => {
  * point is a file that should exist missing.
  */
 console.log('\ntype-checking from nothing')
-run('npx', ['tsc', '--noEmit', '-p', 'tsconfig.json'])
+run('pnpm', ['exec', 'tsc', '--noEmit', '-p', 'tsconfig.json'])
 
 console.log('\nbuilding')
-run('npm', ['run', 'build', '-s'])
-run('npm', ['run', 'prune', '-s'])
+run('pnpm', ['run', '-s', 'build'])
+run('pnpm', ['run', '-s', 'prune'])
 
 console.log('\nchecking the artefact')
 
@@ -87,7 +87,7 @@ await check('no extensionless relative import reaches dist', async () => {
 })
 
 console.log('\nrunning the suite')
-run('npm', ['test', '-s'])
+run('pnpm', ['-s', 'test'])
 
 console.log('\npacking')
 run('npm', ['pack', '--dry-run'])

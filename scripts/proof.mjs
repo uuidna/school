@@ -11,9 +11,9 @@
  *
  * WHAT THIS STILL CANNOT SEE, stated rather than left to be discovered: a receipt that was never REWRITTEN. If
  * the suite fails before the reporter runs — a type error, a build that does not emit — the previous receipt
- * stays on disk and every check here passes against it. Observed while adding a colliding export: `npm test`
+ * stays on disk and every check here passes against it. Observed while adding a colliding export: `pnpm test`
  * exited 2 and proof reported 734 green tests that no run had produced. The composition is what closes it:
- * `npm test` exits non-zero in exactly that case, so proof is a check on a run that HAPPENED and not a
+ * `pnpm test` exits non-zero in exactly that case, so proof is a check on a run that HAPPENED and not a
  * substitute for running. Freshness by file mtime was considered and refused — a checkout resets mtimes and the
  * guard would fail for a reason that has nothing to do with the suite.
  */

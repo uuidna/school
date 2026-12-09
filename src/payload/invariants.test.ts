@@ -255,7 +255,7 @@ test('nothing runs from a module that no longer exists', () => {
     (file) => !existsSync(join(SRC, file.replace(/\.js$/, '.ts'))),
   )
 
-  assert.deepEqual(orphans, [], 'these are built from source that is gone — run npm run clean')
+  assert.deepEqual(orphans, [], 'these are built from source that is gone — run pnpm run clean')
 })
 
 test('no module retrieves an address a caller supplied', () => {
