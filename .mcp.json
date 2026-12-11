@@ -9,7 +9,7 @@
     },
     "qpu": {
       "type": "http",
-      "url": "https://qpu.uuidna.com/mcp"
+      "url": "https://qpu.uuidna.com/api/mcp"
     }
   }
 }
