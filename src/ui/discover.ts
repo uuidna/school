@@ -1,6 +1,7 @@
 import type { LocaleCode } from '../i18n/index.js'
 
 import { DEFAULT_LOCALE } from '../i18n/index.js'
+import { CLIENT_HELPERS, documentHeadHtml, escape } from './shell.js'
 import { STYLES } from './styles.js'
 
 /**
@@ -215,13 +216,6 @@ const COPY: Record<LocaleCode, Copy> = {
   },
 }
 
-const escape = (value: string): string =>
-  value.replace(
-    /[&<>"']/g,
-    (char) =>
-      ({ '"': '&quot;', '&': '&amp;', "'": '&#39;', '<': '&lt;', '>': '&gt;' })[char] ?? char,
-  )
-
 /** The whole page, as one document. */
 export function discoverPageHtml(options: DiscoverPageOptions = {}): string {
   const locale = options.locale ?? DEFAULT_LOCALE
@@ -229,13 +223,7 @@ export function discoverPageHtml(options: DiscoverPageOptions = {}): string {
   const dataUrl = options.dataUrl ?? '/api/school/discover/data'
   const school = options.schoolName ?? ''
 
-  return `<!doctype html>
-<html lang="${locale}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>${escape(copy.title!)}${school ? ` — ${escape(school)}` : ''}</title>
+  return `${documentHeadHtml(locale, copy.title!, school)}
 <style>${STYLES}
 .ask { display: grid; gap: 1rem; margin-bottom: 1.75rem; }
 .ask label { display: grid; gap: 0.3rem; }
@@ -308,12 +296,7 @@ export function discoverPageHtml(options: DiscoverPageOptions = {}): string {
 const COPY = ${JSON.stringify(copy)}
 const DATA_URL = ${JSON.stringify(dataUrl)}
 
-const el = (tag, cls, text) => {
-  const node = document.createElement(tag)
-  if (cls) node.className = cls
-  if (text !== undefined) node.textContent = text
-  return node
-}
+${CLIENT_HELPERS}
 
 const age = document.getElementById('age')
 const consentWrap = document.getElementById('consent-wrap')
@@ -329,7 +312,6 @@ function render(entry) {
   card.append(el('h2', null, entry.programme.name))
   card.append(el('p', 'who', entry.programme.authority))
 
-  const state = String(entry.eligible)
   const verdict = el('span', 'verdict',
     entry.eligible === true ? COPY.eligible
     : entry.eligible === false ? COPY.ineligible
@@ -370,20 +352,8 @@ document.getElementById('ask').addEventListener('submit', async (event) => {
   const subjects = document.getElementById('subjects').value.trim()
   if (subjects) asked.set('subjects', subjects)
 
-  let payload
-  try {
-    const response = await fetch(DATA_URL + '?' + asked.toString(), {
-      headers: { accept: 'application/json' },
-    })
-    if (!response.ok) throw new Error(String(response.status))
-    payload = await response.json()
-  } catch {
-    status.textContent = COPY.problem
-    const again = el('button', null, COPY.retry)
-    again.addEventListener('click', () => location.reload())
-    status.append(document.createElement('br'), again)
-    return
-  }
+  const payload = await load(DATA_URL + '?' + asked.toString(), status)
+  if (!payload) return
 
   const assessed = payload.assessed ?? []
   status.textContent = ''

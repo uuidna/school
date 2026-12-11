@@ -1,6 +1,7 @@
 import type { LocaleCode } from '../i18n/index.js'
 
 import { DEFAULT_LOCALE } from '../i18n/index.js'
+import { CLIENT_HELPERS, documentHeadHtml, escape } from './shell.js'
 import { STYLES } from './styles.js'
 import { VERIFIER_SOURCE } from './verifier.js'
 
@@ -223,14 +224,6 @@ const COPY: Record<LocaleCode, Copy> = {
   },
 }
 
-const escape = (value: string): string =>
-  value.replace(
-    /[&<>"']/g,
-    (char) =>
-      ({ '"': '&quot;', '&': '&amp;', "'": '&#39;', '<': '&lt;', '>': '&gt;' })[char] ?? char,
-  )
-
-
 /** The whole page, as one document. */
 export function verifyPageHtml(options: VerifyPageOptions = {}): string {
   const locale = options.locale ?? DEFAULT_LOCALE
@@ -238,13 +231,7 @@ export function verifyPageHtml(options: VerifyPageOptions = {}): string {
   const dataUrl = options.dataUrl ?? '/api/school/verify/data'
   const school = options.schoolName ?? ''
 
-  return `<!doctype html>
-<html lang="${locale}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>${escape(copy.title!)}${school ? ` — ${escape(school)}` : ''}</title>
+  return `${documentHeadHtml(locale, copy.title!, school)}
 <style>${STYLES}</style>
 </head>
 <body>
@@ -269,12 +256,7 @@ ${VERIFIER_SOURCE}
 const COPY = ${JSON.stringify(copy)}
 const DATA_URL = ${JSON.stringify(dataUrl)}
 
-const el = (tag, cls, text) => {
-  const node = document.createElement(tag)
-  if (cls) node.className = cls
-  if (text !== undefined) node.textContent = text
-  return node
-}
+${CLIENT_HELPERS}
 
 const MARK = { false: '\\u2717', null: '\\u2013', true: '\\u2713' }
 
@@ -336,18 +318,8 @@ async function main() {
     return
   }
 
-  let payload
-  try {
-    const response = await fetch(DATA_URL, { headers: { accept: 'application/json' } })
-    if (!response.ok) throw new Error(String(response.status))
-    payload = await response.json()
-  } catch {
-    status.textContent = COPY.problem
-    const again = el('button', null, COPY.retry)
-    again.addEventListener('click', () => location.reload())
-    status.append(document.createElement('br'), again)
-    return
-  }
+  const payload = await load(DATA_URL, status)
+  if (!payload) return
 
   if (payload.class) {
     document.getElementById('scope-class').textContent = payload.class

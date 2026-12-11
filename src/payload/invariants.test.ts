@@ -269,11 +269,11 @@ test('no module retrieves an address a caller supplied', () => {
     'provision.ts', // a CLI calling an endpoint the operator names
     'sources/google/api.ts', // Google's own hosts
     'sources/google/workspace.ts',
-    // These two carry a browser-side fetch of their own data endpoint on this
-    // origin, which the page's own CSP pins to connect-src 'self'. Nothing
-    // server-side retrieves anything, and no address comes from a caller.
-    'ui/discover.ts',
-    'ui/page.ts',
+    // The browser-side fetch both pages inline (discover and verify) of their
+    // own data endpoint on this origin, which each page's CSP pins to
+    // connect-src 'self'. Nothing server-side retrieves anything, and no
+    // address comes from a caller.
+    'ui/shell.ts',
   ])
 
   const offenders = FILES.filter(
