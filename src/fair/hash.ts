@@ -34,6 +34,14 @@ export const fromHex = (hex: string): Uint8Array => {
 export const sha256 = async (text: string): Promise<string> =>
   toHex(await crypto.subtle.digest('SHA-256', encoder.encode(text)))
 
+/** SHA-384 of a string, hex encoded (CNSA 2.0 digest). */
+export const sha384 = async (text: string): Promise<string> =>
+  toHex(await crypto.subtle.digest('SHA-384', encoder.encode(text)))
+
+/** SHA-512 of a string, hex encoded (CNSA 2.0 digest). */
+export const sha512 = async (text: string): Promise<string> =>
+  toHex(await crypto.subtle.digest('SHA-512', encoder.encode(text)))
+
 /**
  * SHA-256 over concatenated byte runs, hex encoded.
  *

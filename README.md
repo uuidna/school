@@ -456,7 +456,7 @@ options than it has.
 import { complianceTools, contentMcpTools, rbacMcpTools } from '@uuidna/school/mcp'
 ```
 
-Twenty-five tools, each declaring the roles that may call it and whether it writes.
+Twenty-six tools, each declaring the roles that may call it and whether it writes.
 That is the registry; a caller sees fewer. `tools/list` is filtered twice — by
 the caller's role, and by what the school's own system can actually do, so a
 school with no calendar is not offered a calendar tool and then refused. A
@@ -548,6 +548,9 @@ export default buildConfig({ plugins: [schoolPlugin()] })
   default because the local source reads it: the collection was read before any
   plugin shipped it, which is a capability reported available and failing at
   runtime.
+- `pqcCompliancePlugin` — optional NSA PP-26-4956 / CNSA 2.0 `beforeChange`
+  hook and `onInit` posture guard (`pqcDigestSha384` sealing and fail-closed
+  weak-crypto refusal).
 - `googleWorkspacePlugin` and `microsoft365Plugin` — both add **no
   collections**, by design. They add where a school states its own Workspace or
   Microsoft 365: domain, documents folder, term calendar, whether classes come
@@ -628,7 +631,7 @@ client could otherwise choose which school's records it was answered about.
 pnpm test
 ```
 
-807 tests, no test dependencies — `node --test` over the built output, like the
+813 tests, no test dependencies — `node --test` over the built output, like the
 other uuidna packages. Every guard is mutation-checked: breaking it fails a test.
 
 The README is checked against the code, and the two kinds of claim it makes are

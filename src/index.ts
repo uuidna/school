@@ -12,8 +12,10 @@
 
 export * from './access/roles.js'
 export * from './fair/chain.js'
+export { sha384, sha512 } from './fair/hash.js'
 export * from './fair/merkle.js'
 export * from './fair/draw.js'
+export * from './pqc/guard.js'
 export * from './mcp/registry.js'
 export * from './i18n/index.js'
 export * from './i18n/admin.js'
