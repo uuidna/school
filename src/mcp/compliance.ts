@@ -10,6 +10,7 @@ import { ensureFirstTenant } from '../tenancy.js'
 import { STAFF_ROLES } from '../access/roles.js'
 import { resolveSource } from '../sources/resolve.js'
 import { jurisdictionFor, resolveJurisdiction } from '../packs/index.js'
+import { evaluatePqcPosture, sealComplianceReceipt, type PqcServicePosture } from '../pqc/guard.js'
 import { json, str } from './registry.js'
 
 /**
@@ -392,6 +393,45 @@ export const complianceTools: SchoolMcpTool[] = [
           })
 
       return json({ action: existing.docs[0] ? 'updated' : 'created', id: doc.id, legalBasis: args.legalBasis, title })
+    },
+  },
+  {
+    name: 'school_pqc_compliance_guard',
+    allowedRoles: ['admin', 'registrar'],
+    needs: ['audit'],
+    description:
+      'Evaluates a school service posture against NSA PP-26-4956 / CNSA 2.0 (TLS 1.3, AES-256-GCM, SHA-384/SHA-512), emits structured legal docket cases for untriaged or triaged legacy dependencies, and seals the report with SHA-384/SHA-512 digests.',
+    inputSchema: {
+      properties: {
+        algorithms: { items: { type: 'string' }, type: 'array' },
+        digestAlgorithm: str('Primary digest algorithm (SHA-384 or SHA-512)'),
+        legacyWaivers: { items: { type: 'object' }, type: 'array' },
+        minTlsVersion: str('Minimum negotiated TLS version (TLSv1.3 required)'),
+        service: str('Service or worker name being audited'),
+        symmetricCipher: str('Symmetric encryption cipher (AES-256-GCM required)'),
+      },
+      required: ['service', 'minTlsVersion', 'symmetricCipher', 'digestAlgorithm'],
+      type: 'object',
+    },
+    writes: false,
+    handler: async (args) => {
+      const posture: PqcServicePosture = {
+        service: String(args.service),
+        minTlsVersion: String(args.minTlsVersion),
+        symmetricCipher: String(args.symmetricCipher),
+        digestAlgorithm: String(args.digestAlgorithm),
+        ...(Array.isArray(args.algorithms) ? { algorithms: args.algorithms.map(String) } : {}),
+        ...(Array.isArray(args.legacyWaivers) ? { legacyWaivers: args.legacyWaivers as PqcServicePosture['legacyWaivers'] } : {}),
+      }
+      const evaluation = evaluatePqcPosture(posture)
+      const receipt = await sealComplianceReceipt({
+        checkedAt: evaluation.checkedAt,
+        compliant: evaluation.compliant,
+        dockets: evaluation.dockets,
+        service: evaluation.service,
+        standard: evaluation.standard,
+      })
+      return json({ evaluation, receipt })
     },
   },
 ]

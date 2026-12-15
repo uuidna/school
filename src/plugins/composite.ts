@@ -6,6 +6,7 @@ import type { FinancingPluginOptions } from './financing/index.js'
 import type { MediaPluginOptions } from './media/index.js'
 import type { M365PluginOptions } from './microsoft/m365/index.js'
 import type { WorkspacePluginOptions } from './google/workspace/index.js'
+import type { PqcPluginOptions } from './pqc/index.js'
 import type { RbacPluginOptions } from './rbac/index.js'
 import type { VerifyEndpointOptions } from '../ui/endpoints.js'
 
@@ -18,6 +19,7 @@ import { financingPlugin } from './financing/index.js'
 import { googleWorkspacePlugin } from './google/workspace/index.js'
 import { mediaPlugin } from './media/index.js'
 import { microsoft365Plugin } from './microsoft/m365/index.js'
+import { pqcCompliancePlugin } from './pqc/index.js'
 import { rbacPlugin } from './rbac/index.js'
 
 /**
@@ -68,6 +70,7 @@ export type SchoolPluginOptions = {
    */
   microsoft?: false | M365PluginOptions
   multiTenant?: boolean
+  pqc?: false | PqcPluginOptions
   rbac?: false | RbacPluginOptions
   /** Fail the deployment when the schema cannot support the guarantees. */
   verifySchema?: boolean
@@ -103,6 +106,9 @@ export const schoolPlugin =
     }
     if (options.workspace !== false) {
       next = (await googleWorkspacePlugin({ ...shared, ...options.workspace })(next)) as Config
+    }
+    if (options.pqc) {
+      next = (await pqcCompliancePlugin(options.pqc)(next)) as Config
     }
 
     if (options.mcp !== false) {
