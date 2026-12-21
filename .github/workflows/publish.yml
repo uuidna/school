@@ -73,7 +73,9 @@ jobs:
       # --provenance validates package.json's repository URL against this workflow's repository. The field was
       # absent until 2026-09-25, which would have refused the publish outright.
       - name: npm publish (OIDC trusted publishing)
+        if: ${{ (github.ref == 'refs/heads/main' && !startsWith(github.event_name, 'pull_request')) || startsWith(github.ref, 'refs/tags/') }}
         run: |
+          node .github/main-ci-only.mjs
           set +e
           npm publish --provenance --access public 2>&1 | tee publish.log
           status=${PIPESTATUS[0]}
